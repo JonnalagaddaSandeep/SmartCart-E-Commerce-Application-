@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - SmartCart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h2>About SmartCart</h2>
+    <p>
+        SmartCart is an advanced digital inventory and shopping management
+        platform designed to help users track products, manage stock,
+        and improve shopping accuracy.
+    </p>
+    <p>
+        Our goal is to simplify retail and inventory tasks using modern
+        technology and automation.
+    </p>
+</div>
+
+<div style="text-align:center; margin:30px;">
+    <a href="/admin-dashboard" class="logout-btn">Back to Dashboard</a>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

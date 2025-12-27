@@ -1,0 +1,1323 @@
+/* =========================================================
+   GLOBAL SETTINGS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Default body background for normal pages */
+body {
+    background: linear-gradient(135deg, #d9e4ff, #f3e8ff);
+    display: flex;
+    flex-direction: column;
+    color: #0d47a1;
+    overflow-x: hidden; /* Prevent sideways scroll */
+}
+
+/* Authentication pages background */
+.auth-body {
+    background-image: url("/static/images/image.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    overflow-y: auto;       /* FIX: allow vertical scroll */
+    padding-top: 100px;
+    padding-bottom: 60px;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    background: rgba(13, 71, 161, 0.90);
+    backdrop-filter: blur(12px);
+    padding: 16px 28px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.navbar div:first-child {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar a {
+    color: #ffffff;
+    margin-left: 24px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #ffeb3b;
+    transform: translateY(-2px);
+}
+
+/* Add space so content does not hide behind navbar */
+.page-padding {
+    padding-top: 0px;
+}
+
+
+/* =========================================================
+   AUTH CONTAINERS
+========================================================= */
+
+.auth-container {
+    width: 360px;
+    padding: 28px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.30);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.40);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    animation: fadeIn 0.7s ease;
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 26px;
+    color: #0d47a1;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(0,0,0,0.20);
+    background: rgba(255,255,255,0.70);
+    margin-bottom: 16px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.auth-container input:focus {
+    border-color: #0d47a1;
+    box-shadow: 0 0 10px rgba(13,71,161,0.40);
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-container button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #08306b, #0d47a1);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.30);
+}
+
+
+/* =========================================================
+   GENERAL FORM CONTAINER
+========================================================= */
+
+.container {
+    width: 420px;
+    margin: 120px auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.20);
+    animation: fadeIn 0.8s ease;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.8);
+    font-size: 15px;
+    margin-bottom: 18px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #0d47a1;
+    box-shadow: 0 0 10px rgba(13,71,161,0.35);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    background: linear-gradient(135deg, #08306b, #0d47a1);
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-box {
+    width: 700px;
+    padding: 30px;
+    margin: 140px auto 40px auto;
+    background: rgba(255,255,255,0.7);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+}
+
+
+/* =========================================================
+   PRODUCT TABLE (SCROLL ENABLED)
+========================================================= */
+
+.scroll-body {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    overflow-y: auto !important;
+}
+
+table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.20);
+}
+
+table th {
+    background: #0d47a1;
+    color: white;
+    padding: 12px;
+}
+
+table td {
+    padding: 12px;
+    text-align: center;
+}
+
+table img {
+    border-radius: 8px;
+}
+
+
+
+/* =========================================================
+   PROFILE PAGE
+========================================================= */
+
+.update-box {
+    width: 480px;
+    padding: 30px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    margin: 140px auto 50px auto;
+}
+
+.back-btn {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #0d47a1;
+    font-weight: 600;
+}
+
+
+
+/* =========================================================
+   FOOTER (Auto Sticky)
+========================================================= */
+
+.footer {
+    background: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    width: 100%;
+    margin-top: auto;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.25);
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    .navbar div:first-child { font-size: 18px; }
+    .navbar a { margin-left: 12px; }
+
+    .dashboard-box, .update-box, .container {
+        width: 90%;
+    }
+
+    table {
+        width: 100%;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+    .navbar a {
+        margin: 8px;
+    }
+}
+
+/* ==============================
+   NAVBAR PROFILE IMAGE
+============================== */
+.nav-profile-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 0 8px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.nav-profile-img:hover {
+    transform: scale(1.1);
+    border-color: #ffeb3b;
+}
+
+.profile-icon-link {
+    display: inline-block;
+    margin-left: 18px;
+    margin-right: 8px;
+}
+
+/* =========================================================
+   NAVBAR PROFILE IMAGE STYLING
+========================================================= */
+
+.nav-profile {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
+    margin-left: 18px;
+    margin-right: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.nav-profile:hover {
+    transform: scale(1.12);
+    border-color: #ffeb3b;
+}
+
+/* =========================================================
+   PRODUCT GRID CARD LAYOUT
+========================================================= */
+
+.page-title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 30px;
+    color: #0d47a1;
+    font-weight: 700;
+}
+
+.flash-msg {
+    text-align: center;
+    color: red;
+    font-weight: 600;
+}
+
+/* Center Buttons */
+.page-center {
+    text-align: center;
+    margin: 25px;
+}
+
+/* Grid container */
+.product-grid {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding-bottom: 100px;
+}
+
+/* Product Card */
+.product-card {
+    background: rgba(255,255,255,0.75);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Product Image */
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* Product Name */
+.product-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0d47a1;
+}
+
+/* Category */
+.product-category {
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+/* Price */
+.product-price {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+/* Buttons in card */
+.card-buttons {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.card-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.view-btn {
+    background: #0d47a1;
+}
+
+.update-btn {
+    background: #1b5e20;
+}
+
+.card-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-3px);
+}
+
+/* REMOVE TOP GAP BELOW NAVBAR */
+.scroll-body {
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+}
+
+h2 {
+    margin-top: 100px !important; /* reduced from default 20-30px */
+}
+
+.page-padding {
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+}
+/* =========================================================
+   USER MODULE STYLES (Purple Neon Theme)
+   Paste at the end of static/style.css
+========================================================= */
+
+/* ---------- User header (override inline header styles if present) ---------- */
+/* target header shown on user pages (auth-body & scroll-body) */
+.auth-body header,
+.scroll-body header,
+body.auth-body > header,
+body.scroll-body > header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 900;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px !important;
+  background: linear-gradient(90deg, rgba(18,8,36,0.55), rgba(36,10,60,0.45)) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: 0 6px 22px rgba(124,58,237,0.06) !important;
+  backdrop-filter: blur(6px);
+  color: #eef0ff;
+}
+
+/* header text / links inside user header */
+.auth-body header div,
+.scroll-body header div {
+  display:flex; gap:12px; align-items:center;
+}
+.auth-body header a,
+.scroll-body header a {
+  color: #e9e6ff;
+  font-weight:600;
+  padding:6px 10px;
+  border-radius:8px;
+  transition: all .14s ease;
+}
+.auth-body header a:hover,
+.scroll-body header a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(124,58,237,0.12);
+}
+
+/* small spacer so content doesn't hide under fixed header */
+.user-header-spacer {
+  height: 72px; /* use this element or keep existing inline spacer */
+}
+
+/* ---------- Auth container tweaks (register/login pages) ---------- */
+.auth-container {
+  width: 380px;
+  max-width: 94%;
+  padding: 28px;
+  border-radius: 14px;
+  margin: 18px auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(124,58,237,0.10);
+  box-shadow: 0 16px 48px rgba(11,8,30,0.65);
+}
+
+/* flash message color override for user pages */
+.auth-container .flash-msg, .auth-container p.flash-msg {
+  color: #ffcdcd;
+  text-align: center;
+  font-weight:700;
+}
+
+/* compact labels/inputs for user forms */
+.auth-container label { font-size:13px; color:#dcd8ff; margin-top:10px; display:block; }
+.auth-container input { padding:12px 14px; border-radius:10px; font-size:15px; }
+
+/* ---------- User dashboard container ---------- */
+.user-home {
+  max-width: 920px;
+  margin: 26px auto;
+  padding: 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 12px 40px rgba(6,4,30,0.6);
+}
+
+/* greeting */
+.user-home h2 { font-size:24px; margin-bottom:6px; color:#fff; }
+.user-home .text-muted { color:#bfb7ff; }
+
+/* action buttons */
+.user-home .btn { margin-top:12px; padding:10px 16px; border-radius:10px; }
+
+/* ---------- User product grid (if you add user/products view) ---------- */
+.user-product-grid {
+  width: 92%;
+  margin: 20px auto 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* reuse card style */
+.user-product-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 30px rgba(6,4,30,0.55);
+  text-align: center;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.user-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 46px rgba(124,58,237,0.16);
+}
+.user-product-card .product-img {
+  height: 140px; object-fit: contain; border-radius:10px; margin-bottom:10px;
+}
+.user-product-card .product-name { font-weight:700; color:#fff; font-size:16px; }
+.user-product-card .product-price { color:#7efc9a; font-weight:800; margin-top:8px; }
+
+/* user card buttons */
+.user-card-buttons { display:flex; gap:8px; justify-content:center; margin-top:12px; }
+.user-card-buttons a { flex:1 1 40%; padding:8px 10px; border-radius:10px; font-weight:700; color:#fff; }
+.user-card-buttons .buy-btn { background: linear-gradient(90deg,#06b6d4,#0ea5a0); }
+.user-card-buttons .view-btn { background: linear-gradient(90deg,#6d28d9,#4f46e5); }
+
+/* ---------- Footer adjustments for user pages ---------- */
+body.auth-body .footer,
+body.scroll-body .footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .auth-container { width: 94%; padding:18px; }
+  .user-product-card .product-img { height:120px; }
+  .navbar { padding:8px 12px; height:64px; }
+  .nav-profile { width:32px; height:32px; }
+}
+/* ==========================================================
+   LOGIN & SIGNUP — FIXED CARD CENTERED (NO SCROLL)
+========================================================== */
+
+.auth-page {
+    margin: 0;
+    height: 50px;                     /* FULL SCREEN */
+    width: 100vw;
+    overflow: hidden;                  /* No scroll */
+    background: url("/static/images/image.png") no-repeat center center fixed;
+    background-size: cover;            /* Full cover */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+
+/* Wrapper for absolute centering */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* SMALL, CLEAN LOGIN CARD */
+.auth-card {
+    width: 260px;                     /* 🔥 Smaller card */
+    padding: 18px 20px;               /* Less padding */
+    background: rgba(255,255,255,0.20);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+/* Heading */
+.auth-card h2 {
+    font-size: 18px;                  /* 🔥 Smaller heading */
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0d47a1;
+}
+
+/* Inputs */
+.auth-card input {
+    width: 100%;
+    padding: 10px;                    /* 🔥 Reduced height */
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(0,0,0,0.25);
+    background: rgba(255,255,255,0.75);
+    font-size: 13px;                  /* Smaller text */
+}
+
+/* Button */
+.auth-card button {
+    width: 100%;
+    padding: 10px;                    /* 🔥 Smaller button */
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    border: none;
+    color: white;
+    font-size: 14px;                  /* Slightly smaller */
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+}
+
+
+/* Back link */
+.back-home {
+    display: block;
+    margin-top: 15px;
+    color: #0d47a1;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* Flash messages */
+.flash-msg {
+    color: red;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* ==========================================================
+   AUTH PAGES — FIXED CENTERED GLASS CARD (NO SCROLL)
+========================================================== */
+
+/* /* .auth-page {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw; 
+
+    /* 🔥 FIXED FULLSCREEN BACKGROUND */
+    background: url("/static/images/image.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    /* Block scrolling completely */
+    overflow: hidden;
+
+    /* Center card */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+
+/* Wrapper to avoid shifting */
+.auth-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 Perfectly Fixed Glass Card */
+/* .auth-card {
+    width: 380px;
+    padding: 35px 28px;
+    background: rgba(255,255,255,0.20);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.30);
+    text-align: center;
+
+    /* Prevent movement */
+    /* position: relative;
+    transform: translate(0, 0);
+}  */
+
+/* Heading */
+/* .auth-card h2 {
+    color: #0d47a1;
+    font-size: 26px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+/* Inputs */
+/* .auth-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+
+    background: rgba(255,255,255,0.75);
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.auth-card input:focus {
+    border-color: #0d47a1;
+    box-shadow: 0 0 10px rgba(13,71,161,0.3);
+}
+
+/* Buttons */
+/* .auth-card button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+} */ 
+
+/* Back link */
+.back-home {
+    display: block;
+    margin-top: 12px;
+    color: #0d47a1;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* Flash messages */
+.flash-msg {
+    color: #ff0000;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+/* ==========================================================
+   AUTH PAGES — SMALLER, FIXED, CENTERED CARD
+========================================================== */
+/* 
+.auth-page {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background: url("/static/images/image.jpg") no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+
+/* Wrapper */
+.auth-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 Smaller Card */
+/* .auth-card {
+    width: 310px;                /* Smaller width */
+    /* padding: 25px 22px;          /* Reduced padding */
+    /* background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.30);
+    text-align: center;
+} */ */ */
+
+/* Heading */
+/* .auth-card h2 {
+    color: #0d47a1;
+    font-size: 22px;             /* Smaller title */
+    /* margin-bottom: 15px;
+} */ 
+
+/* Inputs */
+/* .auth-card input {
+    width: 100%;
+    padding: 10px;               /* Smaller input height */
+    /* margin-bottom: 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(0,0,0,0.20);
+    font-size: 14px;
+} */ 
+
+/* Button */
+/* .auth-card button {
+    width: 100%;
+    padding: 12px;               /* Reduced button padding */
+    /* background: linear-gradient(135deg, #0d47a1, #1565c0);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+} */ 
+
+/* Back link */
+.back-home {
+    display: block;
+    margin-top: 10px;
+    color: #0d47a1;
+    font-size: 14px;
+}
+/* =========================================================
+   SEARCH BAR STYLING
+========================================================= */
+
+.search-bar {
+    width: 90%;
+    max-width: 460px;
+    margin: 20px auto 10px auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(0,0,0,0.25);
+    background: rgba(255,255,255,0.85);
+    font-size: 15px;
+}
+
+.search-bar button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #0d47a1;
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search-bar button:hover {
+    background: #06306b;
+}
+
+
+.product-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.75);
+    text-align: center;
+}
+
+.product-img {
+    height: 180px;
+    object-fit: contain;
+}
+/* ---------- SINGLE PRODUCT PAGE (Flipkart Style) ---------- */
+
+.single-product-container {
+    display: flex;
+    width: 90%;
+    margin: 120px auto;
+    gap: 40px;
+}
+
+.product-left {
+    flex: 1;
+    text-align: center;
+}
+
+.single-product-img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.product-right {
+    flex: 2;
+}
+
+.sp-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0d47a1;
+}
+
+.sp-category {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.sp-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 15px;
+}
+
+.sp-desc {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Quantity Box */
+.qty-box {
+    display: flex;
+    width: 150px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.qty-box button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #0d47a1;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.qty-box input {
+    width: 60px;
+    height: 40px;
+    margin: 0 8px;
+    text-align: center;
+    border: 2px solid #0d47a1;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+/* Flipkart-style Add to Cart Button */
+.add-cart-btn {
+    padding: 14px 26px;
+    background: #ff9f00;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+    background: #fb8c00;
+    transform: translateY(-3px);
+}
+
+.back-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0d47a1;
+    text-decoration: none;
+}
+/* ============================
+   CART PAGE STYLING
+============================ */
+
+.cart-container {
+    width: 90%;
+    margin: auto;
+    margin-bottom: 40px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cart-table th {
+    background: #0d47a1;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.cart-table td {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Grand Total Box */
+.cart-summary {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.cart-summary h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0d47a1;
+}
+
+.cart-summary span {
+    color: #1b5e20;
+    font-weight: 800;
+}
+.cart-table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+}
+
+.qty-form button {
+    padding: 5px 10px;
+    background: #0d47a1;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+
+.qty-form input {
+    width: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.remove-btn {
+    color: red;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    background: #0d47a1;
+    padding: 12px 20px;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.checkout-box {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+}
+.cart-table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cart-table th {
+    background: #0d47a1;
+    color: white;
+    padding: 10px;
+    font-size: 18px;
+}
+
+.cart-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.qty-btn {
+    background: #0d47a1;
+    color: white;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.qty-number {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 10px;
+    display: inline-block;
+}
+
+.delete-btn {
+    color: red;
+    font-weight: bold;
+    text-decoration: none;
+}
+.delete-btn:hover {
+    text-decoration: underline;
+}
+/* Dropdown Wrapper */
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Button */
+.nav-dropbtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Dropdown Content */
+.nav-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: white;
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+
+.nav-dropdown-content a {
+    color: black;
+    padding: 10px 12px;
+    text-decoration: none;
+    display: block;
+}
+
+.nav-dropdown-content a:hover {
+    background: #f2f2f2;
+}
+
+/* Show dropdown on hover */
+.nav-dropdown:hover .nav-dropdown-content {
+    display: block;
+}
+
+/* Cart link style */
+.cart-link {
+    font-weight: 600;
+    margin-left: 10px;
+    color: white;
+}
+<style>
+.wishlist-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #ff4081;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+}
+</style>
+<style>
+.download-btn {
+    background: #0d47a1;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.download-btn:hover {
+    background: #072f6b;
+}
+</style>
+
+

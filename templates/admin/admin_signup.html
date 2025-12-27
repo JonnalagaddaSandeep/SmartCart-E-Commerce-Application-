@@ -1,0 +1,53 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Admin Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: url("{{ url_for('static', filename='images/image.png') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+<body class="auth-body">
+
+{% include 'navbar.html' %}
+
+<div class="auth-container">
+    <h2>Admin Signup</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color:red;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <button type="submit">Send OTP</button>
+
+        <p style="margin-top: 15px; text-align:center;">
+            Already have an account? 
+            <a href="/admin-login" style="color: blue; text-decoration: underline;">Login here</a>
+        </p>
+    </form>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+

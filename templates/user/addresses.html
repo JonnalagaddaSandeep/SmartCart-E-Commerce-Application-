@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Addresses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+        .page-title {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        /* Add Address Button */
+        .add-address-btn {
+            margin: 20px auto;
+            display: block;
+            width: 200px;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Popup form (modal-style) */
+        .popup-form {
+            width: 450px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .popup-form input, .popup-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #888;
+        }
+
+        .popup-form button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Address card layout */
+        .address-grid {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .address-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            border: 1px solid #d9d9d9;
+        }
+
+        .address-card p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        .address-card .name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .delete-btn {
+            margin-top: 10px;
+            display: inline-block;
+            padding: 8px 12px;
+            background: #dc3545;
+            color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<h2 class="page-title">📍 My Addresses</h2>
+
+<!-- ADD ADDRESS BUTTON -->
+<a class="add-address-btn" onclick="showForm()">+ Add New Address</a>
+
+<!-- ADD NEW ADDRESS POPUP FORM -->
+<div id="addForm" class="popup-form" style="display:none;">
+    <form action="/user/add-address" method="POST">
+
+        <input type="text" name="full_name" placeholder="Full Name" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+
+        <textarea name="address" placeholder="Address" required></textarea>
+
+        <input type="text" name="city" placeholder="City" required>
+        <input type="text" name="state" placeholder="State" required>
+        <input type="text" name="pincode" placeholder="Pincode" required>
+
+        <button type="submit">Save Address</button>
+    </form>
+</div>
+
+<script>
+function showForm() {
+    let box = document.getElementById("addForm");
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+</script>
+
+<hr>
+
+<!-- ADDRESS CARDS -->
+{% if addresses %}
+<div class="address-grid">
+
+    {% for a in addresses %}
+    <div class="address-card">
+
+        <p class="name">{{ a.full_name }}</p>
+        <p>{{ a.address }}</p>
+        <p>{{ a.city }}, {{ a.state }} - {{ a.pincode }}</p>
+        <p>📞 {{ a.phone }}</p>
+
+        <a href="/user/delete-address/{{ a.id }}" class="delete-btn">Delete</a>
+
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<p style="text-align:center; font-size:18px; margin-top:20px;">
+    No addresses added yet.
+</p>
+{% endif %}
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+

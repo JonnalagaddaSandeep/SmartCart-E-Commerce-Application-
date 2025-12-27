@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Optional: Small CSS improvements -->
+    <style>
+        .checkout-container {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .checkout-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-section {
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: #f7f9fc;
+            margin-bottom: 20px;
+        }
+
+        .checkout-section h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            color:#0d47a1;
+        }
+
+        .checkout-input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .order-summary {
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+
+        .total-box {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 10px;
+            color:#0d47a1;
+        }
+
+        .pay-btn, .buy-btn {
+            background: #0d47a1;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .pay-btn:hover, .buy-btn:hover {
+            background: #08306b;
+        }
+
+        .cart-items-box {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body class="scroll-body">
+
+{% include 'navbar.html' %}
+
+<div class="checkout-container">
+
+    <h2 class="checkout-title">Checkout</h2>
+
+    <!-- ======================== ORDER SUMMARY ======================== -->
+    <div class="checkout-section">
+        <h3>🛒 Order Summary</h3>
+
+        <div class="cart-items-box">
+            {% for p in products %}
+            <div class="cart-item-row">
+                <span>{{ p.name }} × {{ cart[p.product_id|string] }}</span>
+                <span>₹{{ p.price * cart[p.product_id|string] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="total-box">
+            Total: ₹{{ total }}
+        </div>
+    </div>
+
+    <!-- ======================== ADDRESS FORM ======================== -->
+    <form method="POST">
+
+        <div class="checkout-section">
+            <h3>📦 Delivery Details</h3>
+
+            <label>Name:</label>
+            <input type="text" name="name" class="checkout-input" required>
+
+            <label>Address:</label>
+            <textarea name="address" class="checkout-input" required></textarea>
+
+            <label>Phone:</label>
+            <input type="text" name="phone" class="checkout-input" required>
+        </div>
+
+        <!-- ======================== RAZORPAY BUTTON ======================== -->
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+        <button id="rzp-button" class="pay-btn">Pay with Razorpay</button>
+
+        <script>
+        var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ total * 100 }}",
+            "currency": "INR",
+            "name": "SmartCart",
+            "description": "Order Payment",
+            "order_id": "{{ razorpay_order_id }}",
+            "handler": function (response){
+                window.location.href = "/user/payment-success?payment_id=" 
+                    + response.razorpay_payment_id 
+                    + "&order_id=" + response.razorpay_order_id 
+                    + "&signature=" + response.razorpay_signature;
+            },
+            "theme": {
+                "color": "#0d47a1"
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+        document.getElementById('rzp-button').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+        </script>
+
+        <!-- Normal Order Button (in case user wants COD later) -->
+        <button type="submit" class="buy-btn">Place Order Without Payment</button>
+
+    </form>
+
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+

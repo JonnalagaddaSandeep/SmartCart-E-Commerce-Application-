@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body onload="noBack();" onpageshow="if (event.persisted) noBack();" onunload="">
+
+{% include 'navbar.html' %}
+
+<div class="dashboard-box">
+    <h2>Welcome Back, {{ admin_name }}</h2><br>
+    <p>You are logged in to SmartCart Admin Panel. <br> <br>
+        
+    </p>
+
+    <!-- Logout Button -->
+    <div style="margin-top: 25px; text-align:center;">
+        <!-- <a href="/admin-logout" class="logout-btn">Logout</a> <br><br> -->
+        <a href="/admin/add-item">Add Product</a><br><br>
+        <a href="/admin/item-list">View All Products</a><br><br>
+        <a href="/admin/profile">Update Profile</a>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+<!-- Prevent Go Back After Logout -->
+<script>
+    function noBack() {
+        window.history.forward();
+    }
+</script>
+
+</body>
+</html>
+
+

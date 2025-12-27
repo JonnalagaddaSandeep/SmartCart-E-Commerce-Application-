@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="dashboard-box" style="width: 600px; text-align:center;">
+
+    <h2>Product Details</h2>
+    <br>
+
+    <img src="/static/uploads/product_images/{{ product.image }}"
+         width="220" 
+         style="border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.25);">
+
+    <br><br>
+
+    <p><strong>Name:</strong> {{ product.name }}</p> <br><br>
+    <p><strong>Description:</strong> {{ product.description }}</p> <br><br>
+    <p><strong>Category:</strong> {{ product.category }}</p> <br>
+    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+    <br>
+
+    <a href="/admin/item-list" class="logout-btn">Back to List</a>
+
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="scroll-body">
+
+{% include 'navbar.html' %}
+
+<h2 class="page-title">Available Products</h2>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="flash-msg">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<!-- 🔎 SEARCH + CATEGORY FILTER -->
+<div class="filter-container">
+    <form method="GET" action="/user/products" class="filter-form">
+
+        <!-- Search -->
+        <input 
+            type="text" 
+            name="search"
+            placeholder="Search products..."
+            value="{{ search }}"
+            class="search-input"
+        >
+
+        <!-- Category Dropdown -->
+        <select name="category" class="category-select">
+            <option value="">All Categories</option>
+
+            {% for c in categories %}
+                <option value="{{ c.category }}"
+                    {% if selected_category == c.category %}selected{% endif %}>
+                    {{ c.category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="filter-btn">Search</button>
+
+    </form>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+
+        <img src="/static/uploads/product_images/{{ p.image }}" class="product-img">
+
+        <h3 class="product-name">{{ p.name }}</h3>
+        <p class="product-category">{{ p.category }}</p>
+        <p class="product-price">₹{{ p.price }}</p>
+
+        <div class="card-buttons">
+            <a href="/user/view-product/{{ p.product_id }}" class="card-btn view-btn">View</a>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+
+

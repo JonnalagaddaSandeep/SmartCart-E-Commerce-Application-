@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="scroll-body">
+
+{% include 'navbar.html' %}
+
+<div class="update-box">
+
+    <h2 style="text-align:center; margin-bottom:20px;">Admin Profile</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color:green; text-align:center; font-weight:600;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- Current Profile Image -->
+    <div style="text-align:center; margin-bottom:20px;">
+        {% if admin.profile_image %}
+            <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}"
+                 width="130" height="130" 
+                 style="border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+        {% else %}
+            <img src="/static/images/default_user.png"
+                 width="130" height="130"
+                 style="border-radius:50%; opacity:0.7;">
+        {% endif %}
+    </div>
+
+    <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ admin.name }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ admin.email }}" required>
+
+        <label>New Password (optional):</label>
+        <input type="password" name="password">
+
+        <label>Upload New Profile Image (optional):</label>
+        <input type="file" name="profile_image" accept="image/*">
+
+        <button type="submit" style="margin-top:10px;">Update Profile</button>
+    </form>
+
+    <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

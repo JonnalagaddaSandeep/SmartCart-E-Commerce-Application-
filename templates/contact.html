@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - SmartCart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h2>Contact Us</h2>
+
+    <p><strong>Email:</strong> sandeepjonnalagadda21.com</p>
+    <p><strong>Phone:</strong> +91 95153 91621</p>
+    <p><strong>Address:</strong> Hyderabad, Telangana, India</p>
+
+    <p>You can reach out for any technical help or support regarding SmartCart.</p>
+</div>
+
+{% include 'footer.html' %}
+<div style="text-align:center; margin:30px;">
+    <a href="/admin-dashboard" class="logout-btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

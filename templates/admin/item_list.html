@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="scroll-body">
+
+    {% include 'navbar.html' %}
+
+    <!-- PAGE TITLE -->
+    <h2 class="page-title">Product List</h2>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash-msg">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- SEARCH + FILTER BAR -->
+    <div class="filter-container" style="width:90%; margin:auto; margin-bottom:20px;">
+
+        <form method="GET" action="/admin/item-list" style="display:flex; gap:10px;">
+
+            <!-- Search Input -->
+            <input 
+                type="text" 
+                name="search"
+                placeholder="Search product..."
+                value="{{ search }}"
+                style="
+                    flex:2; padding:10px; 
+                    border-radius:8px; border:1.5px solid #888;
+                "
+            >
+
+            <!-- Category Dropdown -->
+            <select name="category"
+                style="
+                    flex:1; padding:10px; 
+                    border-radius:8px; border:1.5px solid #888;
+                ">
+                <option value="">All Categories</option>
+                {% for c in categories %}
+                    <option value="{{ c.category }}"
+                        {% if selected_category == c.category %}selected{% endif %}>
+                        {{ c.category }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <!-- Search Button -->
+            <button 
+                style="
+                    flex:1; padding:10px; 
+                    background:#0d47a1; color:white; 
+                    border-radius:8px; border:none; font-weight:600;
+                ">
+                Search
+            </button>
+        </form>
+
+    </div>
+
+    <!-- ADD BUTTONS -->
+    <div class="page-center">
+        <a href="/admin/add-item" class="logout-btn">➕ Add New Product</a> <br><br>
+        <a href="/admin-dashboard" class="logout-btn" style="margin-top:10px;">⬅ Back to Dashboard</a>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+
+            <img src="/static/uploads/product_images/{{ product.image }}" class="product-img">
+
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-category">{{ product.category }}</p>
+            <p class="product-price">₹{{ product.price }}</p>
+
+            <div class="card-buttons">
+                <a href="/admin/view-item/{{ product.product_id }}" class="card-btn view-btn">View</a>
+                <a href="/admin/update-item/{{ product.product_id }}" class="card-btn update-btn">Update</a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'footer.html' %}
+
+</body>
+</html>

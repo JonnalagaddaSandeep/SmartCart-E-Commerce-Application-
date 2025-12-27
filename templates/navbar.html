@@ -1,0 +1,65 @@
+<div class="navbar">
+
+    <!-- LEFT – Logo -->
+    <div>
+        <a href="/" style="font-size:20px; font-weight:700; color:white; text-decoration:none;">
+            SmartCart
+        </a>
+    </div>
+
+    <!-- RIGHT – Menu -->
+    <div>
+
+        <!-- ALWAYS SHOW -->
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+        <!-- ============================
+             USER LOGGED IN
+        ============================ -->
+        {% if session.get('user_id') %}
+
+        <!-- USER DROPDOWN MENU -->
+        <div class="nav-dropdown">
+            <button class="nav-dropbtn">👤 {{ session['user_name'] }}</button>
+
+            <div class="nav-dropdown-content">
+                <a href="/user/profile">My Profile</a>
+                <a href="/user/orders">My Orders</a>
+                <a href="/user/wishlist">My Wishlist</a>
+                <a href="/user/addresses">My Addresses</a>
+                <a href="/user-logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- CART BADGE -->
+        <a href="/user/cart" class="cart-link">
+            🛒 Cart ({{ session.get('cart_count', 0) }})
+        </a>
+
+        <!-- ============================
+             ADMIN LOGGED IN
+        ============================ -->
+        {% elif session.get('admin_id') %}
+
+            <a href="/admin-dashboard">Dashboard</a>
+
+            <a href="/admin/profile" class="profile-icon-link">
+                <img src="/static/uploads/admin_profiles/{{ session.get('admin_profile', 'default.png') }}"
+                     class="nav-profile-img">
+            </a>
+
+            <a href="/admin-logout">Logout</a>
+
+        <!-- ============================
+             NO LOGIN
+        ============================ -->
+        {% else %}
+
+            <a href="/user-login">User Login</a>
+            <a href="/user-register">User Signup</a>
+            <a href="/admin-login">Admin Login</a>
+
+        {% endif %}
+    </div>
+</div>

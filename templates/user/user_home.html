@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="scroll-body">
+{% include 'navbar.html' %}
+<div class="user-header-spacer"></div>
+<div class="user-home">   
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="flash-msg">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+<h2>Welcome back, {{ user_name }}!</h2>
+<br>
+<!-- <a href="">Browse Products </a> <br><br> -->
+ <a href="/user/products" class="btn">Browse Products</a> <br><br>
+ <a href="/user-logout" class="logout-btn">Logout</a>
+</div>
+{% include 'footer.html' %}
+</body>
+</html>

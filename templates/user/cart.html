@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            border: none;
+            background: #0d47a1;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .qty-display {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #999;
+            border-radius: 4px;
+            padding: 5px;
+        }
+        .delete-btn {
+            color: red;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .checkout-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            text-align: center;
+            background: #ff9f00;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .checkout-btn:hover {
+            background: #fb8c00;
+        }
+    </style>
+</head>
+
+<body class="scroll-body">
+
+{% include 'navbar.html' %}
+
+<h2 class="page-title">🛒 Your Cart</h2>
+
+{% if products %}
+<table class="cart-table">
+    <tr>
+        <th>Product</th>
+        <th>Name</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in products %}
+    <tr>
+        <!-- PRODUCT IMAGE -->
+        <td><img src="/static/uploads/product_images/{{ item.image }}" width="70"></td>
+
+        <!-- PRODUCT NAME -->
+        <td>{{ item.name }}</td>
+
+        <!-- QUANTITY CONTROLS -->
+        <td>
+            <div class="qty-box">
+
+                <!-- - BUTTON -->
+                <form action="/user/update-cart/{{ item.product_id }}" method="POST">
+                    <button name="change" value="-1" class="qty-btn">−</button>
+                </form>
+
+                <!-- DISPLAY -->
+                <input type="text" value="{{ item.qty }}" readonly class="qty-display">
+
+                <!-- + BUTTON -->
+                <form action="/user/update-cart/{{ item.product_id }}" method="POST">
+                    <button name="change" value="1" class="qty-btn">+</button>
+                </form>
+
+            </div>
+        </td>
+
+        <!-- PRICE -->
+        <td>₹{{ item.price }}</td>
+
+        <!-- TOTAL PRICE -->
+        <td>₹{{ item.total }}</td>
+
+        <!-- DELETE BUTTON -->
+        <td>
+            <a href="/user/remove-cart/{{ item.product_id }}" class="delete-btn">Remove</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2 style="text-align:right; margin-right:25px; color:#0d47a1;">
+    Grand Total: ₹{{ total }}
+</h2>
+
+<!-- CORRECT CHECKOUT BUTTON -->
+<a href="/user/checkout" class="checkout-btn">Proceed to Checkout</a>
+
+{% else %}
+<p class="flash-msg">Your cart is empty.</p>
+{% endif %}
+
+{% include 'footer.html' %}
+
+</body>
+</html>
+
+
+
+
+
